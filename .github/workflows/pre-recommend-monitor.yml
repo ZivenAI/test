@@ -1,17 +1,7 @@
 name: 每日预推免监控
 
 on:
-  schedule:
-    # 北京时间每天 09:00（GitHub Actions 使用 UTC）
-    - cron: "0 1 * * *"
   workflow_dispatch:
-  push:
-    paths:
-      - "pre-recommend-monitor/monitor_v3.py"
-      - "pre-recommend-monitor/official_seeds.yml"
-      - "pre-recommend-monitor/schools.yml"
-      - "pre-recommend-monitor/requirements.txt"
-      - ".github/workflows/pre-recommend-monitor.yml"
 
 permissions:
   contents: write
