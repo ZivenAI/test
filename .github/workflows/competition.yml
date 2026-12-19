@@ -1,0 +1,34 @@
+name: AI 比赛与黑客松报名提醒
+on:
+  schedule:
+    - cron: '0 1 * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/competition.yml'
+      - 'competition-monitor/watch.py'
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: competition-reminders
+  cancel-in-progress: false
+
+jobs:
+  notify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Search and notify repository owner
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: python competition-monitor/watch.py --notify
